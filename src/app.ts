@@ -6,7 +6,9 @@ const app = express();
 const port = process.env.PORT || '3000';
 
 app.use(express.json());
+// declare the url path
 app.use('/ai', completionsRouter);
+// return an error for any path which is not implemented
 app.use('*splat', notFoundHandler);
 app.use(errorHandler);
 
